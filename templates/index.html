@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <title>Habit Builder Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- TOP NAV BAR -->
+    <nav class="navbar">
+        <div class="logo">Habit Builder Agent</div>
+    </nav>
+
+    <div class="dashboard">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <ul>
+                <li class="active">Habits</li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- ADD BUTTON -->
+            <div class="top-actions">
+                <button id="openAddFormBtn">+ Add New Habit</button>
+            </div>
+
+            <!-- HABIT FORM (HIDDEN UNTIL OPENED) -->
+           <div id="habitForm" class="form-card hidden">
+    <h2 id="formTitle" class="form-title">
+        <i class="fa-solid fa-seedling"></i> Add Habit
+    </h2>
+
+    <div class="input-group">
+        <label><i class="fa-solid fa-list-check"></i> Habit Name</label>
+        <input id="habitName" type="text" placeholder="e.g., Drink Water">
+    </div>
+
+    <div class="input-group">
+        <label><i class="fa-solid fa-clock"></i> Frequency</label>
+        <select id="habitFrequency">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+        </select>
+    </div>
+
+    <div class="form-buttons">
+        <button id="saveHabitBtn" class="primary-btn">Save</button>
+        <button id="cancelFormBtn" class="cancel-btn">Cancel</button>
+    </div>
+</div> 
+
+
+            <!-- HABIT LIST -->
+            <div class="card">
+                <h2>Your Habits</h2>
+                <div id="habitList"></div>
+            </div>
+            <!-- REMINDER LIST -->
+            <div class="card">
+            <h2>Your Reminders</h2>
+            <div id="reminderList"></div>
+</div>
+
+        </main>
+
+    </div>
+<div id="reminderModal" class="modal hidden">
+
+    <div class="modal-content">
+        <h2><i class="fa-solid fa-bell"></i> Set Reminder</h2>
+
+        <label>Enable Reminder</label>
+        <label class="switch">
+            <input type="checkbox" id="reminderToggle">
+            <span class="slider round"></span>
+        </label>
+
+        <label>Reminder Time</label>
+        <input id="reminderTime" type="time">
+
+        <div class="form-buttons">
+            <button id="saveReminderBtn" class="primary-btn">Save</button>
+            <button id="closeReminderBtn" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+</div>
+
+    <script src="/static/app.js"></script>
+   <!-- REMINDER MODAL -->
+
+<!-- FRONTEND POPUP NOTIFICATION -->
+<div id="popupContainer" class="popup hidden">
+    <p id="popupMessage"></p>
+</div>
+
+</body>
+</html>
